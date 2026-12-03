@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vattnets väg">
+<rect width="64" height="64" rx="14" fill="#2B6E8C"/>
+<path d="M32 10 C40 22 48 30 48 38 a16 16 0 0 1 -32 0 C16 30 24 22 32 10z" fill="#EAF4F8"/>
+<path d="M32 22 C36 28 41 33 41 38 a9 9 0 0 1 -18 0 C23 33 28 28 32 22z" fill="#7FB6CF"/>
+<circle cx="28" cy="36" r="2.6" fill="#EAF4F8"/>
+</svg>
