@@ -158,6 +158,23 @@ function ritaMark(w, h) {
   ctx.beginPath(); ctx.moveTo(cx + 26, h * 0.42); ctx.lineTo(cx + 26, h * 0.20); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx + 26, h * 0.15); ctx.lineTo(cx + 18, h * 0.26);
   ctx.lineTo(cx + 34, h * 0.26); ctx.closePath(); ctx.fill();
+
+  /* rätt svar: vattnet syns vandra uppåt och lämna bladet som ånga */
+  if (S.ratt) {
+    ctx.strokeStyle = 'rgba(43,110,140,.55)'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(cx, fot); ctx.lineTo(cx, h * 0.18); ctx.stroke();
+    ctx.fillStyle = '#2B6E8C';
+    [0.52, 0.40, 0.28].forEach(function (f, k) {
+      ctx.beginPath(); ctx.arc(cx, h * f, 6 - k, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.strokeStyle = 'rgba(43,110,140,.6)'; ctx.lineWidth = 3;
+    [-1, 0, 1].forEach(function (d) {
+      ctx.beginPath();
+      ctx.moveTo(cx + d * 30, h * 0.20);
+      ctx.quadraticCurveTo(cx + d * 40, h * 0.12, cx + d * 34, h * 0.06);
+      ctx.stroke();
+    });
+  }
 }
 
 function ritaKropp(w, h) {
@@ -185,6 +202,14 @@ function ritaKropp(w, h) {
     const nx = x + bw * (0.5 + p[0] * 0.20), ny = y + bh * p[1];
     ctx.beginPath(); ctx.ellipse(nx, ny, 12, 18, 0, 0, Math.PI * 2); ctx.fill();
   });
+  /* rätt svar: njurarna lyser och dropparna tar sig ut */
+  if (S.ratt) {
+    ctx.strokeStyle = 'rgba(43,110,140,.55)'; ctx.lineWidth = 4;
+    [[-1, 0.62], [1, 0.62]].forEach(function (p) {
+      const nx = x + bw * (0.5 + p[0] * 0.20), ny = y + bh * p[1];
+      ctx.beginPath(); ctx.ellipse(nx, ny, 20, 27, 0, 0, Math.PI * 2); ctx.stroke();
+    });
+  }
   /* blodkärl: slinga från hjärtat till njurarna */
   ctx.strokeStyle = '#C9453D'; ctx.lineWidth = 5;
   ctx.beginPath();
